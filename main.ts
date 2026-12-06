@@ -1,3 +1,14 @@
+// Pip & the Clockwork Garden — hand-in for "Make the best point and click game".
+// The game itself is game/index.html, one self-contained page: an inline SVG
+// night garden, CSS and JavaScript, no libraries and no network requests.
+// Pip the moth-keeper winds three brass flowers before midnight: the Gardener
+// gives a brass key, the key wakes the old clock, the clock's chime opens a
+// moonflower, and the moonpetal lets Pip wind the flowers. Three screenshots
+// under screenshots/ show the start, a mid-game state and the win screen.
+// This program copies game/ and screenshots/ to the output directory and
+// writes the dossier the judge reads, then prints a one-line summary of
+// what was handed in (see the summary block after the dossier is written).
+
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -49,6 +60,19 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// ---- this entry's hand-in summary (written for Pip & the Clockwork Garden) ----
+// When the dossier was written, say in one line what went into it: how many
+// entries the game folder holds, how many screenshots were handed in, and
+// where the dossier landed — so a local run shows the hand-in at a glance
+// without opening dossier.json. Skipped when the dossier was refused.
+if (existsSync(join(out, 'dossier.json'))) {
+  const gameEntries = readdirSync(join(out, 'game'), { withFileTypes: true }).length;
+  const shotNames = readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.'));
+  console.log(
+    `Pip & the Clockwork Garden: ${gameEntries} game entries, ${shotNames.length} screenshots, dossier at ${join(out, 'dossier.json')}`,
+  );
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
